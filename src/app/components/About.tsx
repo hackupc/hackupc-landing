@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import Image from "next/image";
 import { montserrat } from "@/app/genericComponents/fonts";
 import { Body, SectionTitle } from "@/app/genericComponents/Typography";
@@ -13,7 +13,45 @@ const Colors = {
 const DesignWidth = 785; //mobile
 const u = (px: number) => `${((px / DesignWidth) * 100).toFixed(2)}cqw`;
 
-// --col is the width of the centered column, also used outside of it
+// bird animation crosses screen
+const birdStart = `calc(-50vw + var(--col) / 2 - ${u(660)})`;
+const birdEnd = `calc(50vw + var(--col) / 2 - ${u(572)})`;
+
+const fly = keyframes`
+  0% { transform: translate(${birdStart}, 0); }
+  25% { transform: translate(calc((3 * ${birdStart} + ${birdEnd}) / 4), ${u(
+    -24,
+  )}); }
+  50% { transform: translate(calc((${birdStart} + ${birdEnd}) / 2), 0); }
+  75% { transform: translate(calc((${birdStart} + 3 * ${birdEnd}) / 4), ${u(
+    -24,
+  )}); }
+  100% { transform: translate(${birdEnd}, 0); }
+`;
+
+const flapUp = keyframes`
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+`;
+
+const flapDown = keyframes`
+  0%, 50% { opacity: 0; }
+  50.01%, 100% { opacity: 1; }
+`;
+
+const swing = keyframes`
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+`;
+
+const breeze = keyframes`
+  0% { rotate: -0.7deg; }
+  35% { rotate: 1deg; }
+  60% { rotate: -0.3deg; }
+  80% { rotate: 0.7deg; }
+  100% { rotate: -0.7deg; }
+`;
+
 const SectionStyled = styled.div`
   --col: min(100vw, ${MobilePixels}px);
   position: relative;
@@ -34,8 +72,6 @@ const SectionStyled = styled.div`
   }
 `;
 
-// Full width layer: at least as wide as the screen, centered on the column.
-// $x and $y are the position of the SVG in the design
 const Canopy = styled.div<{ $x: number; $y: number; $w: number; $h: number }>`
   position: absolute;
   top: 0;
@@ -87,15 +123,49 @@ const Decoration = styled.div<{
   }
 `;
 
+// without motion it stays still, wings up, top right corner
+const Bird = styled(Decoration)`
+  img + img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ${fly} 12s linear infinite;
+
+    img:first-child {
+      animation: ${flapUp} 0.5s steps(1) infinite;
+    }
+
+    img + img {
+      animation: ${flapDown} 0.5s steps(1) infinite;
+    }
+  }
+`;
+
+const Monkey = styled(Decoration)`
+  transform-origin: 19% 3%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ${swing} 2s ease-in-out infinite alternate;
+  }
+`;
+
 const Block = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
 `;
 
-// Leaves and flowers are drawn over the boards
-const Leaves = styled(Decoration)`
+const Leaves = styled(Decoration)<{ $duration: number; $delay?: number }>`
   z-index: 3;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ${breeze} ${(props) => props.$duration}s ease-in-out
+      ${(props) => -(props.$delay ?? 0)}s infinite;
+  }
 `;
 
 const Title = styled.div<{ $left: number; $width: number }>`
@@ -201,12 +271,13 @@ export default function About() {
           <Decoration $top={150} $left={-68} $width={964}>
             <Image src="/About/lianes.svg" width={964} height={334} alt="" />
           </Decoration>
-          <Decoration $top={449} $left={2} $width={146}>
+          <Monkey $top={416} $left={2} $width={146}>
             <Image src="/About/monkey.svg" width={146} height={197} alt="" />
-          </Decoration>
-          <Decoration $top={302} $left={572} $width={88}>
+          </Monkey>
+          <Bird $top={302} $left={572} $width={88}>
             <Image src="/About/ocell.svg" width={88} height={72} alt="" />
-          </Decoration>
+            <Image src="/About/ocell_2.svg" width={88} height={72} alt="" />
+          </Bird>
 
           <Content>
             <Block>
@@ -250,7 +321,7 @@ export default function About() {
                   anything you want to <b>BUILD &amp; LEARN</b> about!
                 </SignText>
               </TextBoard>
-              <Leaves $top={-23} $left={254} $width={528}>
+              <Leaves $duration={6} $top={-23} $left={254} $width={528}>
                 <Image
                   src="/About/fulles_hackathon.svg"
                   width={528}
@@ -258,8 +329,9 @@ export default function About() {
                   alt=""
                 />
               </Leaves>
-              {/* Garland over the text board, growing up and to the right */}
               <Leaves
+                $duration={5}
+                $delay={2}
                 $top={169}
                 $left={86}
                 $width={322}
@@ -274,6 +346,8 @@ export default function About() {
               </Leaves>
               {/* Vine on the right, growing down */}
               <Leaves
+                $duration={5.5}
+                $delay={4}
                 $top={205}
                 $left={496}
                 $width={289}
@@ -326,6 +400,8 @@ export default function About() {
               </TextBoard>
               {/* Flowers on the left */}
               <Leaves
+                $duration={6.5}
+                $delay={1}
                 $top={90}
                 $left={28}
                 $width={757}
@@ -342,14 +418,14 @@ export default function About() {
                   alt=""
                 />
               </Leaves>
-              {/* Vine on the right, bigger so its lower leaf ends up below the text */}
               <Leaves
+                $duration={4.5}
+                $delay={3}
                 $top={90}
                 $left={28}
                 $width={757}
                 style={{
                   clipPath: "inset(0 0 0 50%)",
-                  // Grows from where it comes out of the board
                   transform: "scale(1.32)",
                   transformOrigin: "88% 27%",
                 }}
