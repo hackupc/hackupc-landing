@@ -53,3 +53,12 @@ export const SpacingL: string = "64px";
 export const SpacingXL: string = "96px";
 export const SpacingXXL: string = "160px";
 export const SpacingXXXL: string = "240px";
+
+// Edition theme, named by use.
+export const ThemeBackground: string = "#D4C89A";
+export const ThemeAccent: string = "#703B17";
+
+export const DesignWidth: number = 785;
+
+export const scaled = (px: number): string =>
+  `min(${((px / DesignWidth) * 100).toFixed(3)}vw, ${px}px)`;

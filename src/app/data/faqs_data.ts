@@ -8,7 +8,7 @@ export const hackupc_faqs: FAQs[] = [
       {
         type: "Text",
         content:
-          "HackUPC is the first student hackathon in Spain. This will be our eleventh edition with lots of side activities to learn new technologies, meet interesting people and have fun. Come and make history with us!",
+          "HackUPC is the first student hackathon in Spain. This will be our thirteenth edition with lots of side activities to learn new technologies, meet interesting people and have fun. Come and make history with us!",
       },
     ],
   },
@@ -19,7 +19,7 @@ export const hackupc_faqs: FAQs[] = [
       {
         type: "Text",
         content:
-          "The opening ceremony starts at 7:00 p.m. on Friday, April 24th. We expect to close this year’s edition by 5:00 p.m. on Sunday, April 26th.",
+          "The opening ceremony starts at 7:00 p.m. on Friday, April 30th. We expect to close this year’s edition by 5:00 p.m. on Sunday, May 2nd.",
       },
     ],
   },
@@ -61,12 +61,16 @@ export const hackupc_faqs: FAQs[] = [
       {
         type: "Text",
         content:
-          "You can build any tech-related project. We do not have restrictions over the topic. Some examples are web pages, mobile apps, hardware projects, games, an API... Remember that you can also use a variety of hardware components, from Arduino kits and Raspberry Pi's, to Amazon Echo dots and Myo Arm. Once the event starts you will have the catalogue will all the available hardware on ",
+          "You can build any tech-related project. We do not have restrictions over the topic. Some examples are web pages, mobile apps, hardware projects, games, an API... Remember that you can also use a variety of hardware components, from Arduino kits and Raspberry Pi's, to Amazon Echo dots and Myo Arm. Once the event starts you will have the catalogue with all the available hardware on ",
       },
       {
         type: "Link",
         content: "my.hackupc.com",
         link: "https://my.hackupc.com",
+      },
+      {
+        type: "Text",
+        content: ".",
       },
     ],
   },
@@ -125,7 +129,7 @@ export const hackupc_faqs: FAQs[] = [
       {
         type: "Text",
         content:
-          "Since beta 1.0, we’ve been able to support a range of dietary preferences, including vegan, vegetarian, gluten-free, and any type of allergies. If you have any specific requirements different than allergies, just select vegetarian or reach out to us and we’ll make sure to take care of you!",
+          "Since beta 1.0, we support vegan, vegetarian, gluten-free and any type of allergies. As we always say, we’ve got you covered!",
       },
     ],
   },
@@ -135,7 +139,7 @@ export const hackupc_faqs: FAQs[] = [
     answer: [
       {
         type: "Text",
-        content: "Yes, here they are: Our ",
+        content: "Yes, here it is: ",
       },
       {
         type: "Link",
@@ -148,13 +152,13 @@ export const hackupc_faqs: FAQs[] = [
       },
       {
         type: "Link",
-        content: "MLH code of conduct.",
+        content: "MLH Code of conduct",
         link: "https://static.mlh.io/docs/mlh-code-of-conduct.pdf",
       },
       {
         type: "Text",
         content:
-          "<br/><br/>TL;DR: Be respectful, harassment and abuse are never tolerated.",
+          ".<br/><br/>TL;DR: Be respectful, harassment and abuse are never tolerated.",
       },
     ],
   },
@@ -197,16 +201,17 @@ export const travel_faqs: FAQs[] = [
     question: "Travel reimbursement conditions and steps",
     answer: [
       {
-        type: "Enumeration",
+        type: "List",
         content:
-          "To be eligible for Travel Reimbursement, participants must meet all of the following criteria:",
+          "To be able to receive Travel Reimbursement money, you need to match the following criteria:",
         options: [
-          "<b>Confirmation & Receipts</b>:<br/>• After confirming your spot at HackUPC, you must upload your travel receipts (plane, train, or bus) before the start of the event.<br/>• Receipts must be in your name and include price breakdown, purchase date, and travel dates.",
-          "<b>Travel Dates</b>:<br/>• Travel dates must be within one week before or one week after the event, i.e. from April 17th to May 1st (both included).",
-          "<b>Reimbursement Amount</b>:<br/>• The reimbursed amount will be the minimum between 50% of your travel expenses and the maximum amount assigned to your destination, determined by the organizing team based on budget and demand.",
-          "<b>Project Requirements</b>:<br/>• You must demo a valid project to the HackUPC judges (presenting only to sponsors is not sufficient).<br/>• The project must follow all HackUPC rules.<br/>• Your Devpost username must reasonably resemble your real name.<br/>• The GitHub repository and Devpost completeness will be evaluated (e.g. regular commits, all required Devpost sections).",
-          "<b>Attendance</b>:<br/>• You must be able to demonstrate active participation and minimum attendance at the event. Participation in meals, workshops, activities, and other official events may be considered.",
-          "<b>Post-Event</b>:<br/>• After the hackathon, you must upload your Devpost link to the platform.",
+          "Upload your tickets before April 28th to our platform (we only accept flight, bus, or train tickets) alongside your PayPal account (we only pay this way).",
+          "The arrival tickets should be after April 25th and the departure tickets should be prior to May 9th.",
+          "Both tickets should include a complete breakdown of paid services, since extra expenses such as luggage or priority boarding will not be reimbursed.",
+          "In the hackathon, it’s mandatory to demo your project to HackUPC judges, presenting only to sponsors will not be considered valid.",
+          "The project should follow all the HackUPC rules, including a complete repository and Devpost.",
+          "A minimum of attendance to the event is required to be eligible, considering participation in main activities, meals, workshops and talks.",
+          "After the hackathon, upload your Devpost link to our platform.",
         ],
       },
     ],
@@ -243,7 +248,7 @@ export const applications_faqs: FAQs[] = [
       {
         type: "Text",
         content:
-          "As long as you graduated a year before the event (April 24th, 2025), or later, you can still be accepted as a hacker. Nevertheless, if that isn't your case, and you don't want to miss HackUPC, you can apply as a mentor!",
+          "As long as you graduated a year before the event (April 30th, 2027), or later, you can still be accepted as a hacker. Nevertheless, if that isn't your case, and you don't want to miss HackUPC, you can apply as a mentor!",
       },
     ],
   },
@@ -281,6 +286,19 @@ export const applications_faqs: FAQs[] = [
   },
   {
     id: 18,
+    question: "How does applying in teams work?",
+    answer: [
+      {
+        type: "Text",
+        content:
+          "When you apply, you can create or join a team. Remember that you're able to change your decision up until you, or someone in your team, is accepted. Once the team has one acceptance, you can not change the members.<br/><br/>" +
+          "When more than 65% of the team members are accepted, the remaining one is automatically accepted.<br/><br/>" +
+          "Note that teams created in the registration are not definitive, so you can change your team during the hackathon.",
+      },
+    ],
+  },
+  {
+    id: 19,
     question: "When will I be accepted?",
     answer: [
       {
@@ -293,10 +311,14 @@ export const applications_faqs: FAQs[] = [
         content: "MyHackUPC dashboard",
         link: "https://my.hackupc.com",
       },
+      {
+        type: "Text",
+        content: ".",
+      },
     ],
   },
   {
-    id: 19,
+    id: 20,
     question: "Why have I not been accepted yet?",
     answer: [
       {
@@ -325,19 +347,9 @@ export const applications_faqs: FAQs[] = [
       },
     ],
   },
-  {
-    id: 20,
-    question: "How does applying in teams work?",
-    answer: [
-      {
-        type: "Text",
-        content:
-          "When you apply, you can create or join a team. Remember that you're able to change your decision up until you, or someone in your team, is accepted. Once the team has one acceptance, you can not change the members.<br/><br/>" +
-          "When more than 50% of the team members are accepted, the remaining ones are automatically accepted.<br/><br/>" +
-          "Note that teams created in the registration are not definitive, so you can change your team during the hackathon.<br/><br/>",
-      },
-    ],
-  },
+];
+
+export const teams_faqs: FAQs[] = [
   {
     id: 21,
     question: "What if, in the application, I can not join my friends' team?",
@@ -349,9 +361,6 @@ export const applications_faqs: FAQs[] = [
       },
     ],
   },
-];
-
-export const teams_faqs: FAQs[] = [
   {
     id: 22,
     question: "What if I don't have a team?",
