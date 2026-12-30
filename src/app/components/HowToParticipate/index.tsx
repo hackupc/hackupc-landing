@@ -11,7 +11,9 @@ export default function HowToParticipate() {
   return (
     <Container id="howtoparticipate" className={montserrat.className}>
       <InnerShadow id="title-shadow" offsetY={2} blur={2} opacity={0.6} />
+      <InnerShadow id="title-shadow-large" offsetY={4} blur={4} opacity={0.6} />
       <InnerShadow id="text-shadow" offsetY={2} blur={2} opacity={0.4} />
+      <InnerShadow id="text-shadow-large" offsetY={4} blur={4} opacity={0.4} />
       <Title>How to Participate</Title>
       {roles.map((role) => (
         <Fragment key={role.name}>

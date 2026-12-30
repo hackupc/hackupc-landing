@@ -13,7 +13,7 @@ interface InnerShadowProps {
   opacity: number;
 }
 
-// Inner shadow for text, which CSS doesn't have. Render it once and apply it to
+// Inner shadow for text and images, which CSS doesn't have. Render it once and apply it to
 // any element with `filter: url(#id)`. The values are the ones shown in Figma
 export default function InnerShadow({
   id,

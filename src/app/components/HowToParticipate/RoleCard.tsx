@@ -1,13 +1,6 @@
 import { Role } from "@/app/data/interfaces";
 import { roleLooks } from "./roleLooks";
-import {
-  ApplyButton,
-  ButtonLabel,
-  Card,
-  Description,
-  Frame,
-  RoleTitle,
-} from "./styles";
+import { ApplyButton, Card, Description, Frame, RoleTitle } from "./styles";
 
 interface RoleCardProps {
   role: Role;
@@ -26,7 +19,7 @@ export default function RoleCard({ role }: RoleCardProps) {
         target={role.newTab ? "_blank" : undefined}
         aria-label={`Apply: ${role.name}`}
       >
-        <ButtonLabel>Apply</ButtonLabel>
+        Apply
       </ApplyButton>
     </Card>
   );

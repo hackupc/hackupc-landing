@@ -1,12 +1,22 @@
 import Image from "next/image";
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import type { Position } from "./roleLooks";
 import {
   DesignWidth,
+  MobileBreakpoint,
   ThemeAccent,
   ThemeBackground,
   scaled,
 } from "@/app/genericComponents/tokens";
+
+// Inner shadow of the images. It can't go inside the SVGs: Safari draws them pixelated
+const imageShadow = (id: string) => css`
+  filter: url(#${id});
+
+  @media (min-width: ${MobileBreakpoint}) {
+    filter: url(#${id}-large);
+  }
+`;
 
 // Section
 
@@ -43,6 +53,7 @@ export const BandImage = styled(Image)`
   display: block;
   width: ${(props) => scaled(Number(props.width))};
   height: auto;
+  ${imageShadow("title-shadow")}
 `;
 
 const sway = keyframes`
@@ -71,6 +82,7 @@ export const Antenna = styled(Image)<{
   transform: scale(0.5);
   transform-origin: ${(props) => `${props.$base.x}% ${props.$base.y}%`};
   will-change: transform;
+  filter: url(#title-shadow-large);
   animation: ${sway} 2s ease-in-out infinite;
   animation-direction: ${(props) =>
     props.$mirrored ? "alternate-reverse" : "alternate"};
@@ -102,6 +114,7 @@ export const Card = styled.article`
 // It is drawn over the text: pointer-events keeps the text selectable
 export const Frame = styled(Image)`
   pointer-events: none;
+  ${imageShadow("text-shadow")}
 `;
 
 // Sits in the gap of the frame's top line
@@ -141,6 +154,7 @@ export const ApplyButton = styled.a`
   background-position: top, bottom;
   background-size: 100% ${scaled(10)};
   background-repeat: no-repeat;
+  filter: url(#text-shadow);
 
   &:active {
     opacity: 0.75;
@@ -159,8 +173,4 @@ export const ApplyButton = styled.a`
     position: absolute;
     inset: -8px 0;
   }
-`;
-
-export const ButtonLabel = styled.span`
-  filter: url(#text-shadow);
 `;
