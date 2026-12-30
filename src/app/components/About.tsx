@@ -58,7 +58,6 @@ const SectionStyled = styled.div`
   background: ${Colors.Sand} url("/About/background.svg") repeat-x center top /
     var(--col) auto;
   color: ${Colors.Black};
-  /* The tree tops stick out above the section, but never to the sides */
   overflow-x: clip;
 
   &::before {
@@ -210,7 +209,6 @@ const TextBoard = styled.div<{
   margin-left: ${(props) => u(props.$left)};
   width: ${(props) => u(props.$width)};
   min-height: ${(props) => u(props.$minHeight)};
-  /* top, right, bottom, left: keeps the text clear of the flowers */
   padding: ${(props) => props.$padding.map(u).join(" ")};
   background: url(${(props) => props.$board}) center / 100% 100% no-repeat;
 
@@ -221,12 +219,10 @@ const TextBoard = styled.div<{
 
 const SignText = styled(Body)`
   margin: 0;
-  /* Scales with the drawing, so the lines break as in the design */
   font-size: ${u(24)};
   font-weight: 500;
   line-height: 1.1;
   text-align: center;
-  /* The line breaks are set by hand, to match the design */
   white-space: nowrap;
 `;
 
