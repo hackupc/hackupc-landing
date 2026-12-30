@@ -19,3 +19,17 @@ export interface FAQs {
   question: string;
   answer: AnswerOptions[];
 }
+
+export interface Role {
+  name: string;
+  description: string;
+  href: string;
+  newTab: boolean;
+  color: string;
+  frame: string;
+  band: {
+    src: string;
+    width: number;
+    height: number;
+  };
+}
