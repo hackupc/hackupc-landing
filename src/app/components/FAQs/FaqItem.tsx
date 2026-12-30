@@ -4,6 +4,7 @@ import Answer from "./Answer";
 import {
   AnswerPanel,
   AnswerWrapper,
+  Plate,
   Question,
   QuestionHeading,
 } from "./styles";
@@ -25,13 +26,14 @@ function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
         <Question
           data-slide
           type="button"
-          $plate={plate}
           aria-expanded={isOpen}
           aria-controls={answerId}
           onClick={(event) => onToggle(faq.id, event.currentTarget)}
         >
-          <ToggleIcon isOpen={isOpen} />
-          {faq.question}
+          <Plate $image={plate} $order={faq.id} $isOpen={isOpen}>
+            <ToggleIcon isOpen={isOpen} />
+            {faq.question}
+          </Plate>
         </Question>
       </QuestionHeading>
       <AnswerWrapper id={answerId} $isOpen={isOpen}>

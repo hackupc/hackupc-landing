@@ -95,25 +95,50 @@ export const QuestionHeading = styled.h4`
   font: inherit;
 `;
 
-// The plate SVGs have preserveAspectRatio="none", so they stretch with long questions
-export const Question = styled.button<{ $plate: number }>`
-  display: flex;
-  align-items: center;
-  gap: ${scaled(33)};
+export const Question = styled.button`
+  display: block;
   width: 100%;
-  min-height: ${scaled(160)};
-  padding: ${scaled(32)} ${scaled(50)} ${scaled(52)} ${scaled(44)};
+  padding: 0;
   border: none;
   color: inherit;
-  background: url("/FAQs/plate_${(props) => props.$plate}.svg") center / 100%
-    100% no-repeat;
+  background: none;
   font: inherit;
-  font-size: max(15px, ${scaled(31)});
-  font-weight: 700;
-  line-height: 1.2;
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent; /* no blue flash on touch */
+`;
+
+const float = keyframes`
+  from {
+    transform: translateY(${scaled(6)});
+  }
+  to {
+    transform: translateY(calc(-1 * ${scaled(6)}));
+  }
+`;
+
+export const Plate = styled.span<{
+  $image: number;
+  $order: number;
+  $isOpen: boolean;
+}>`
+  display: flex;
+  align-items: center;
+  gap: ${scaled(33)};
+  min-height: ${scaled(160)};
+  padding: ${scaled(32)} ${scaled(50)} ${scaled(52)} ${scaled(44)};
+  background: url("/FAQs/plate_${(props) => props.$image}.svg") center / 100%
+    100% no-repeat;
+  font-size: max(15px, ${scaled(31)});
+  font-weight: 700;
+  line-height: 1.2;
+  animation: ${float} ${(props) => 2.4 + (props.$order % 4) * 0.25}s ease-in-out
+    ${(props) => props.$order * -0.9}s infinite alternate;
+  animation-play-state: ${(props) => (props.$isOpen ? "paused" : "running")};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 // Rounded to whole pixels: with decimals each icon is drawn a bit differently
