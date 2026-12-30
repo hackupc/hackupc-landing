@@ -87,33 +87,28 @@ export const Question = styled.button<{ $plate: number }>`
   line-height: 1.2;
   text-align: left;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent; /* no blue flash on touch */
 `;
 
-// A plus sign that loses its vertical line when open
-export const ToggleIcon = styled.span<{ $isOpen: boolean }>`
-  position: relative;
+// Rounded to whole pixels: with decimals each icon is drawn a bit differently
+export const Icon = styled.svg`
   flex-shrink: 0;
   width: ${scaled(29)};
-  height: ${scaled(29)};
+  width: round(${scaled(29)}, 1px);
+  aspect-ratio: 1;
+  fill: none;
+  stroke: #29abe2;
+  stroke-width: 3.7;
+  stroke-linecap: round;
+`;
 
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: ${scaled(3.7)};
-    border-radius: ${scaled(2)};
-    background-color: #29abe2;
-    transform: translateY(-50%);
-    transition: transform 0.3s ease;
-  }
-
-  &::after {
-    transform: translateY(-50%)
-      rotate(${(props) => (props.$isOpen ? "0deg" : "90deg")});
-  }
+export const VerticalLine = styled.path<{ $isOpen: boolean }>`
+  transform: scaleY(${(props) => (props.$isOpen ? 0 : 1)});
+  transform-origin: center;
+  opacity: ${(props) => (props.$isOpen ? 0 : 1)};
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 `;
 
 // Answer

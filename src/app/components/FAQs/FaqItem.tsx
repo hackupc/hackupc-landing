@@ -5,8 +5,8 @@ import {
   AnswerWrapper,
   Question,
   QuestionHeading,
-  ToggleIcon,
 } from "./styles";
+import ToggleIcon from "./ToggleIcon";
 
 type Props = {
   faq: FAQs;
@@ -29,7 +29,7 @@ export default function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
           aria-controls={answerId}
           onClick={(event) => onToggle(event.currentTarget)}
         >
-          <ToggleIcon $isOpen={isOpen} />
+          <ToggleIcon isOpen={isOpen} />
           {faq.question}
         </Question>
       </QuestionHeading>
