@@ -1,5 +1,6 @@
 import Image from "next/image";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+import type { Position } from "./roleLooks";
 import {
   DesignWidth,
   ThemeAccent,
@@ -32,10 +33,51 @@ export const Title = styled.h2`
   filter: url(#title-shadow);
 `;
 
-export const Band = styled(Image)`
+export const BandWrapper = styled.div`
+  position: relative;
+`;
+
+// Drawn over the antennas, so the head hides where they start
+export const BandImage = styled(Image)`
+  position: relative;
   display: block;
   width: ${(props) => scaled(Number(props.width))};
   height: auto;
+`;
+
+const sway = keyframes`
+  from {
+    transform: rotate(-12deg) scale(0.5);
+  }
+  to {
+    transform: rotate(12deg) scale(0.5);
+  }
+`;
+
+// $joint is the point of the band where the antenna meets the head, and $base is that
+// same point inside the antenna image (in %): it rotates around it.
+// It is drawn at double size and scaled down, because phones blur it when it rotates
+export const Antenna = styled(Image)<{
+  $joint: Position;
+  $base: Position;
+  $mirrored?: boolean;
+}>`
+  position: absolute;
+  top: ${(props) => scaled(props.$joint.y)};
+  left: ${(props) => scaled(props.$joint.x)};
+  width: ${(props) => scaled(2 * Number(props.width))};
+  height: auto;
+  translate: ${(props) => `-${props.$base.x}% -${props.$base.y}%`};
+  transform: scale(0.5);
+  transform-origin: ${(props) => `${props.$base.x}% ${props.$base.y}%`};
+  will-change: transform;
+  animation: ${sway} 2s ease-in-out infinite;
+  animation-direction: ${(props) =>
+    props.$mirrored ? "alternate-reverse" : "alternate"};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 export const Wave = styled(Image)`

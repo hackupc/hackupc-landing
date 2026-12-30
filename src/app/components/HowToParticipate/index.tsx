@@ -2,9 +2,10 @@ import { Fragment } from "react";
 import { roles } from "@/app/data/roles_data";
 import { montserrat } from "@/app/genericComponents/fonts";
 import InnerShadow from "@/app/genericComponents/InnerShadow";
+import Band from "./Band";
 import RoleCard from "./RoleCard";
 import { roleLooks } from "./roleLooks";
-import { Band, Container, Title, Wave } from "./styles";
+import { Container, Title, Wave } from "./styles";
 
 export default function HowToParticipate() {
   return (
@@ -14,7 +15,7 @@ export default function HowToParticipate() {
       <Title>How to Participate</Title>
       {roles.map((role) => (
         <Fragment key={role.name}>
-          <Band {...roleLooks[role.name].band} alt="" />
+          <Band band={roleLooks[role.name].band} />
           <RoleCard role={role} />
         </Fragment>
       ))}
