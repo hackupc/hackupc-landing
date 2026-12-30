@@ -1,6 +1,10 @@
 import Image from "next/image";
 import styled, { keyframes } from "styled-components";
-import { DesignWidth, scaled } from "@/app/genericComponents/tokens";
+import {
+  DesignWidth,
+  MobileBreakpoint,
+  scaled,
+} from "@/app/genericComponents/tokens";
 
 // Section
 
@@ -15,9 +19,31 @@ export const Container = styled.section`
   overflow-anchor: none; /* useOpenFaq handles the scroll */
   color: #000000;
   background-color: #9ed8f4;
+  isolation: isolate;
+
+  /* Own layers, so sliding doesn't redraw them */
+  [data-slide] {
+    will-change: transform;
+  }
+`;
+
+export const Background = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 10000px;
   background-image: url("/FAQs/background.svg");
   background-position: top center;
   background-size: ${scaled(1930)} auto;
+  will-change: transform;
+
+  /* Same drawing as an image: phones take too long to draw the SVG */
+  @media (max-width: ${MobileBreakpoint}) {
+    background-image: url("/FAQs/background_mobile.webp");
+    background-size: ${scaled(789)} auto;
+  }
 `;
 
 // Comes down from the section above

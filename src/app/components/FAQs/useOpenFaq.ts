@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 const Slide = { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
 
@@ -12,15 +12,15 @@ export function useOpenFaq() {
   const oldTops = useRef(new Map<HTMLElement, number>());
   const animations = useRef<Animation[]>([]);
 
-  const toggleFaq = (id: number, question: HTMLElement) => {
+  const toggleFaq = useCallback((id: number, question: HTMLElement) => {
     const elements =
       containerRef.current?.querySelectorAll<HTMLElement>("[data-slide]") ?? [];
     clicked.current = question;
     oldTops.current = new Map(
       Array.from(elements, (element) => [element, topOf(element)]),
     );
-    setOpenFaqId(openFaqId === id ? null : id);
-  };
+    setOpenFaqId((openId) => (openId === id ? null : id));
+  }, []);
 
   useLayoutEffect(() => {
     const question = clicked.current;

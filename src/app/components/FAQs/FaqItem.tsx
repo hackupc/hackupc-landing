@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { FAQs } from "@/app/data/interfaces";
 import Answer from "./Answer";
 import {
@@ -12,10 +13,10 @@ type Props = {
   faq: FAQs;
   plate: number;
   isOpen: boolean;
-  onToggle: (question: HTMLElement) => void;
+  onToggle: (id: number, question: HTMLElement) => void;
 };
 
-export default function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
+function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
   const answerId = `faq-answer-${faq.id}`;
 
   return (
@@ -27,7 +28,7 @@ export default function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
           $plate={plate}
           aria-expanded={isOpen}
           aria-controls={answerId}
-          onClick={(event) => onToggle(event.currentTarget)}
+          onClick={(event) => onToggle(faq.id, event.currentTarget)}
         >
           <ToggleIcon isOpen={isOpen} />
           {faq.question}
@@ -41,3 +42,5 @@ export default function FaqItem({ faq, plate, isOpen, onToggle }: Props) {
     </div>
   );
 }
+
+export default memo(FaqItem);

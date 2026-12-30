@@ -21,7 +21,7 @@ export default function FaqBlock({ title, faqs, openFaqId, onToggle }: Props) {
           faq={faq}
           plate={(index % PlateCount) + 1}
           isOpen={openFaqId === faq.id}
-          onToggle={(question) => onToggle(faq.id, question)}
+          onToggle={onToggle}
         />
       ))}
     </Block>

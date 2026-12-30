@@ -10,6 +10,7 @@ import FaqBlock from "./FaqBlock";
 import {
   AnswerLink,
   AnswerPanel,
+  Background,
   Block,
   BlockTitle,
   Branches,
@@ -32,6 +33,7 @@ export default function FAQs() {
 
   return (
     <Container ref={containerRef} id="faqs" className={montserrat.className}>
+      <Background />
       <Branches src="/FAQs/branches.svg" width={563} height={199} alt="" />
       <Title>FAQs</Title>
 
