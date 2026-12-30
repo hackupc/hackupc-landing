@@ -4,6 +4,7 @@ import {
   hackupc_faqs,
   teams_faqs,
   travel_faqs,
+  judges_faqs,
 } from "@/app/data/faqs_data";
 import parse from "html-react-parser";
 import React, { useState } from "react";
@@ -419,6 +420,11 @@ export default function FAQs() {
           <QuestionsBlock>
             <BlockTitleStyled>Teams</BlockTitleStyled>
             {teams_faqs.map(renderFaq)}
+          </QuestionsBlock>
+
+          <QuestionsBlock>
+            <BlockTitleStyled>Judges</BlockTitleStyled>
+            {judges_faqs.map(renderFaq)}
           </QuestionsBlock>
         </ColumnsQuestions>
       </Split>

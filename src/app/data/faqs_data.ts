@@ -388,3 +388,17 @@ export const teams_faqs: FAQs[] = [
     ],
   },
 ];
+
+export const judges_faqs: FAQs[] = [
+  {
+    id: 25,
+    question: "How can I participate as a judge?",
+    answer: [
+      {
+        type: "Text",
+        content:
+          "Judging takes place on-site on Sunday morning, and we don't offer travel reimbursement for judges. For this reason, most judges are local, and we reach out to them directly when putting the panel together.",
+      },
+    ],
+  },
+];
