@@ -55,31 +55,6 @@ export default function RootLayout({
     <html lang="en">
       <StyledComponentsRegistry>
         <body className={montserrat.className}>
-          <a
-            id="mlh-trust-badge"
-            style={{
-              display: "block",
-              maxWidth: 100,
-              minWidth: 60,
-              position: "fixed",
-              right: 50,
-              top: 0,
-              width: "10%",
-              zIndex: 10000,
-            }}
-            href="https://mlh.io/eu?utm_source=eu-hackathon&utm_medium=TrustBadge&utm_campaign=2026-season&utm_content=red"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src="https://s3.amazonaws.com/logged-assets/trust-badge/2026/mlh-trust-badge-2026-red.svg"
-              alt="Major League Hacking 2026 Hackathon Season"
-              style={{
-                width: "100%",
-                filter: "brightness(0.85) saturate(0.7)",
-              }}
-            />
-          </a>
           <Script
             id="cookieyes"
             type="text/javascript"
