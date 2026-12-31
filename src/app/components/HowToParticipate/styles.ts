@@ -67,7 +67,8 @@ const sway = keyframes`
 
 // $joint is the point of the band where the antenna meets the head, and $base is that
 // same point inside the antenna image (in %): it rotates around it.
-// It is drawn at double size and scaled down, because phones blur it when it rotates
+// It is drawn at double size and scaled down, because phones blur it when it rotates.
+// The shadow is part of the image: a filter would be redrawn while it moves
 export const Antenna = styled(Image)<{
   $joint: Position;
   $base: Position;
@@ -82,7 +83,6 @@ export const Antenna = styled(Image)<{
   transform: scale(0.5);
   transform-origin: ${(props) => `${props.$base.x}% ${props.$base.y}%`};
   will-change: transform;
-  filter: url(#title-shadow-large);
   animation: ${sway} 2s ease-in-out infinite;
   animation-direction: ${(props) =>
     props.$mirrored ? "alternate-reverse" : "alternate"};
@@ -139,6 +139,8 @@ export const Description = styled.p`
   text-wrap: balance;
 `;
 
+// No filters here: they make the button flicker in Safari. The lines have the shadow in
+// the image and the label uses a gradient
 export const ApplyButton = styled.a`
   position: relative;
   width: ${scaled(431)};
@@ -149,12 +151,11 @@ export const ApplyButton = styled.a`
   line-height: 1;
   text-align: center;
   text-transform: uppercase;
-  background-image: url("/HowToParticipate/button_line.svg"),
-    url("/HowToParticipate/button_line.svg");
+  background-image: url("/HowToParticipate/button_line.webp"),
+    url("/HowToParticipate/button_line.webp");
   background-position: top, bottom;
   background-size: 100% ${scaled(10)};
   background-repeat: no-repeat;
-  filter: url(#text-shadow);
 
   &:active {
     opacity: 0.75;
@@ -173,4 +174,11 @@ export const ApplyButton = styled.a`
     position: absolute;
     inset: -8px 0;
   }
+`;
+
+export const ButtonLabel = styled.span`
+  color: transparent;
+  background: linear-gradient(rgb(0 0 0 / 40%) 15%, transparent 50%)
+    ${ThemeAccent};
+  background-clip: text;
 `;

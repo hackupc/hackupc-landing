@@ -10,7 +10,7 @@ export default function Band({ band }: { band: RoleLook["band"] }) {
       {antennas && (
         <>
           <Antenna
-            src="/HowToParticipate/antenna_left.svg"
+            src="/HowToParticipate/antenna_left.webp"
             width={24}
             height={28}
             alt=""
@@ -18,7 +18,7 @@ export default function Band({ band }: { band: RoleLook["band"] }) {
             $base={{ x: 77.1, y: 94.3 }}
           />
           <Antenna
-            src="/HowToParticipate/antenna_right.svg"
+            src="/HowToParticipate/antenna_right.webp"
             width={24}
             height={34}
             alt=""
