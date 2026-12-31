@@ -124,7 +124,7 @@ export const Plate = styled.span<{
 }>`
   display: flex;
   align-items: center;
-  gap: ${scaled(33)};
+  gap: ${scaled(24)};
   min-height: ${scaled(160)};
   padding: ${scaled(32)} ${scaled(50)} ${scaled(52)} ${scaled(44)};
   background: url("/FAQs/plate_${(props) => props.$image}.svg") center / 100%
@@ -141,25 +141,47 @@ export const Plate = styled.span<{
   }
 `;
 
-// Rounded to whole pixels: with decimals each icon is drawn a bit differently
+// Rounded to whole pixels: with decimals each icon is drawn a bit differently.
+// It has its own layer, so the animation doesn't redraw the plate
 export const Icon = styled.svg`
   flex-shrink: 0;
-  width: ${scaled(29)};
-  width: round(${scaled(29)}, 1px);
+  width: ${scaled(48)};
+  width: round(${scaled(48)}, 1px);
   aspect-ratio: 1;
   fill: none;
   stroke: #29abe2;
-  stroke-width: 3.7;
+  stroke-width: 2.6;
   stroke-linecap: round;
+  stroke-linejoin: round;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
 `;
 
-export const VerticalLine = styled.path<{ $isOpen: boolean }>`
-  transform: scaleY(${(props) => (props.$isOpen ? 0 : 1)});
-  transform-origin: center;
+// The arms melt one after the other, and freeze again when it closes
+export const SnowflakeArm = styled.path<{ $isOpen: boolean; $order: number }>`
+  transform: scale(${(props) => (props.$isOpen ? 0 : 1)});
   opacity: ${(props) => (props.$isOpen ? 0 : 1)};
   transition:
-    transform 0.3s ease,
-    opacity 0.3s ease;
+    transform 0.35s ease-in-out,
+    opacity 0.35s ease-in;
+  transition-delay: ${(props) =>
+    props.$order * 0.03 + (props.$isOpen ? 0 : 0.12)}s;
+`;
+
+// Grows from the center while the arms melt
+export const MinusLine = styled.path<{ $isOpen: boolean }>`
+  stroke-width: 3.2;
+  transform: scaleX(${(props) => (props.$isOpen ? 1 : 0)});
+  opacity: ${(props) => (props.$isOpen ? 1 : 0)};
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.15s linear;
+  transition-delay: ${(props) => (props.$isOpen ? 0.2 : 0)}s;
 `;
 
 // Answer
