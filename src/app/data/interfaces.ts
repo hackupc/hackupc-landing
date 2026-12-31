@@ -19,3 +19,12 @@ export interface FAQs {
   question: string;
   answer: AnswerOptions[];
 }
+
+export type RoleName = "Mentor" | "Volunteer" | "Partner" | "Sponsor";
+
+export interface Role {
+  name: RoleName;
+  description: string;
+  href: string;
+  newTab: boolean;
+}

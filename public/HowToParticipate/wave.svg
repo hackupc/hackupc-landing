@@ -1,0 +1,31 @@
+<svg width="785" height="210" viewBox="0 0 785 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mobile">
+<g id="FINAL">
+<g id="Frame 777">
+<g id="mobile_how_to_participate" clip-path="url(#clip0_1_2)">
+<g id="Vector 231">
+<g fill="black" fill-opacity="0.056">
+<use href="#wave" x="9.4"/>
+<use href="#wave" x="11"/>
+<use href="#wave" x="12"/>
+<use href="#wave" x="13"/>
+<use href="#wave" x="14.6"/>
+<use href="#wave" x="-9.4"/>
+<use href="#wave" x="-11"/>
+<use href="#wave" x="-12"/>
+<use href="#wave" x="-13"/>
+<use href="#wave" x="-14.6"/>
+</g>
+<use href="#wave" fill="#120829"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<path id="wave" d="M713.781 45.6482C751.743 23.7436 781.745 30.4367 792 36.5213L792 487H-7.9173C-22.8658 327.38 -41.7078 31.2885 2.5119 10.3572C46.7316 -10.5741 98.8079 25.1632 119.319 45.6482C188.151 40.7807 208.836 54.1666 210.574 61.468C242.696 34.2089 284.447 50.11 301.308 61.468C363.465 23.5 417.245 45.648 436.365 61.468C461.089 39.1759 483.996 31.0727 502.069 29.7357C517.541 28.5912 529.47 32.4052 535.964 36.5213C568.503 20.9448 600.277 30.0311 612.097 36.5213C671.334 0.50029 704.569 27.5972 713.781 45.6482Z"/>
+<clipPath id="clip0_1_2">
+<rect width="785" height="2724" fill="white" transform="translate(0 -2514)"/>
+</clipPath>
+</defs>
+</svg>
